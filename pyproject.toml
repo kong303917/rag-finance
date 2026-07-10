@@ -1,0 +1,55 @@
+[project]
+name = "case-rag"
+version = "0.1.0"
+description = "企业级混合检索知识库系统（金融垂直领域 RAG）轻量化实现：File System + Hash Index，无向量数据库"
+readme = "README.md"
+authors = [
+    { name = "kong303917", email = "kongcheng_303917@sina.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    # 应用框架与编排
+    "langchain>=0.3",
+    "langchain-core>=0.3",
+    "langchain-community>=0.3",
+    "langchain-openai>=0.2",
+    # 大模型 / Embedding / Rerank（DashScope OpenAI 兼容协议）
+    "openai>=1.40",
+    "dashscope>=1.20",
+    # 轻量化检索：BM25 + 文件级向量 + 哈希索引
+    "rank-bm25>=0.2.2",
+    "numpy>=1.26",
+    # 中文分词（金融专有名词 BM25 召回）
+    "jieba>=0.42.1",
+    # 分级记忆：短期 Redis（带进程内兜底）
+    "redis>=5.0",
+    # 评估与可观测
+    "langfuse>=2.45",
+    # 文档解析
+    "pypdf>=4.0",
+    # API 接入层
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "python-multipart>=0.0.9",
+    # 配置
+    "pydantic-settings>=2.2",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+case-rag-ingest = "case_rag.cli.ingest:main"
+case-rag-eval = "case_rag.cli.eval:main"
+case-rag-serve = "case_rag.api.main:run"
+
+[build-system]
+requires = ["uv_build>=0.11.24,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+package = true
